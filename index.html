@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Diamond — Curso Interactivo de Innovación</title>
+<meta name="description" content="Curso interactivo para explorar y aplicar las 4 fases del Double Diamond: Discover, Define, Develop y Deliver.">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ====== HEADER ====== -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="#" class="site-logo" onclick="showOverview(); return false;">
+        <svg class="logo-svg" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="Double Diamond Logo">
+          <polygon points="18,2 30,18 18,34 6,18" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+          <polygon points="18,8 26,18 18,28 10,18" fill="currentColor" opacity="0.7"/>
+        </svg>
+        <div>
+          <span class="logo-text">Double Diamond</span>
+          <span class="logo-sub">Metodología de Innovación</span>
+        </div>
+      </a>
+
+      <!-- Phase nav -->
+      <nav class="header-nav" aria-label="Fases del curso">
+        <button class="phase-btn" data-phase="discover" onclick="showPhase('discover')" aria-label="Fase Discover">
+          <span class="phase-dot"></span>
+          1. Discover
+          <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,8 6,12 14,4"/></svg>
+        </button>
+        <button class="phase-btn" data-phase="define" onclick="showPhase('define')" aria-label="Fase Define">
+          <span class="phase-dot"></span>
+          2. Define
+          <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,8 6,12 14,4"/></svg>
+        </button>
+        <button class="phase-btn" data-phase="develop" onclick="showPhase('develop')" aria-label="Fase Develop">
+          <span class="phase-dot"></span>
+          3. Develop
+          <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,8 6,12 14,4"/></svg>
+        </button>
+        <button class="phase-btn" data-phase="deliver" onclick="showPhase('deliver')" aria-label="Fase Deliver">
+          <span class="phase-dot"></span>
+          4. Deliver
+          <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,8 6,12 14,4"/></svg>
+        </button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <button class="icon-btn" onclick="exportData()" title="Exportar datos del proyecto" aria-label="Exportar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="icon-btn" data-theme-toggle aria-label="Cambiar modo de color">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <!-- ====== MAIN ====== -->
+  <main id="mainContent">
+
+    <!-- ---- OVERVIEW ---- -->
+    <div class="overview-view" id="overviewView">
+
+      <div class="overview-hero">
+        <p class="hero-eyebrow">British Design Council · 2005</p>
+        <h1 class="hero-title">El Proceso Double Diamond</h1>
+        <p class="hero-subtitle">Un framework para resolver el problema correcto con la solución correcta. Explora cada fase, registra tus hallazgos y valida tu proceso de innovación.</p>
+
+        <!-- Diamond visual -->
+        <div class="diamond-visual">
+          <div class="diamond-card" data-phase="discover" onclick="showPhase('discover')" role="button" tabindex="0">
+            <div class="card-progress-badge" id="badge-discover">✓</div>
+            <div class="diamond-icon">🔍</div>
+            <div class="diamond-phase-label">Fase 1</div>
+            <h3>Discover</h3>
+            <p>Exploración amplia. Investigación con usuarios, observación y análisis de datos.</p>
+            <div class="card-duration">⏱ 2–4 semanas</div>
+          </div>
+          <div class="diamond-arrow">→</div>
+          <div class="diamond-card" data-phase="define" onclick="showPhase('define')" role="button" tabindex="0">
+            <div class="card-progress-badge" id="badge-define">✓</div>
+            <div class="diamond-icon">🎯</div>
+            <div class="diamond-phase-label">Fase 2</div>
+            <h3>Define</h3>
+            <p>Convergencia. Síntesis de hallazgos y definición del problem statement.</p>
+            <div class="card-duration">⏱ 1–2 semanas</div>
+          </div>
+          <div class="diamond-arrow">→</div>
+          <div class="diamond-card" data-phase="develop" onclick="showPhase('develop')" role="button" tabindex="0">
+            <div class="card-progress-badge" id="badge-develop">✓</div>
+            <div class="diamond-icon">💡</div>
+            <div class="diamond-phase-label">Fase 3</div>
+            <h3>Develop</h3>
+            <p>Ideación y prototipado. Genera múltiples soluciones y pruébalas con usuarios.</p>
+            <div class="card-duration">⏱ 3–6 semanas</div>
+          </div>
+          <div class="diamond-arrow">→</div>
+          <div class="diamond-card" data-phase="deliver" onclick="showPhase('deliver')" role="button" tabindex="0">
+            <div class="card-progress-badge" id="badge-deliver">✓</div>
+            <div class="diamond-icon">🚀</div>
+            <div class="diamond-phase-label">Fase 4</div>
+            <h3>Deliver</h3>
+            <p>Refinamiento y entrega. Usability testing y aprobación de stakeholders.</p>
+            <div class="card-duration">⏱ 4–8 semanas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Principles -->
+      <section class="overview-principles">
+        <h2 class="section-title">Los 4 Principios Fundamentales</h2>
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-num">Principio 1</div>
+            <h3>Pon a las Personas Primero</h3>
+            <p>Involucra usuarios desde el primer día. Prioriza investigación cualitativa sobre supuestos.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">Principio 2</div>
+            <h3>Comunica Visual e Inclusivamente</h3>
+            <p>Las ideas cobran vida cuando se visualizan. Usa prototipos, journey maps y wireframes.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">Principio 3</div>
+            <h3>Colabora y Co-crea Constantemente</h3>
+            <p>La innovación no ocurre en silos. Equipos multidisciplinarios y feedback loops constantes.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">Principio 4</div>
+            <h3>Itera, Itera, Itera</h3>
+            <p>No es un proceso lineal. Cada fase incluye ciclos de prueba y refinamiento continuo.</p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /overview-view -->
+
+
+    <!-- ======================================================
+         FASE 1: DISCOVER
+         ====================================================== -->
+    <div class="phase-view" data-phase="discover" id="phase-discover">
+
+      <div class="phase-header">
+        <span class="phase-tag">
+          <span>🔍</span> Fase 1 — Divergente
+        </span>
+        <h1 class="phase-title">Discover · Descubrir</h1>
+        <p class="phase-description">Exploración amplia del problema desde múltiples perspectivas. <em>No sabemos qué no sabemos. Exploremos sin prejuicios.</em></p>
+        <div class="phase-meta">
+          <span class="phase-meta-item"><strong>Duración:</strong> 2–4 semanas</span>
+          <span class="phase-meta-item"><strong>Pensamiento:</strong> Divergente</span>
+          <span class="phase-meta-item"><strong>Objetivo:</strong> Comprender profundamente el problema</span>
+        </div>
+      </div>
+
+      <!-- TOOL TABS -->
+      <div class="tool-tabs" role="tablist">
+        <button class="tool-tab active" role="tab" aria-selected="true" onclick="switchTab(this,'discover','entrevistas')">Entrevistas</button>
+        <button class="tool-tab" role="tab" onclick="switchTab(this,'discover','investigacion')">Investigación</button>
+        <button class="tool-tab" role="tab" onclick="switchTab(this,'discover','painpoints')">Pain Points</button>
+        <button class="tool-tab" role="tab" onclick="switchTab(this,'discover','preguntas')">Preguntas Guía</button>
+      </div>
+
+      <!-- PANEL: Entrevistas -->
+      <div class="tool-panel active" id="discover-entrevistas">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Registro de Entrevistas con Usuarios</h2>
+          <p class="tool-card-subtitle">Documenta tus conversaciones con usuarios (15–30 entrevistas recomendadas). Usa preguntas abiertas, no confirmatorias.</p>
+
+          <div class="info-box">
+            <span class="info-box-icon">💡</span>
+            <p><strong>Tip Amazon:</strong> Empieza con el comunicado de prensa ficticio del usuario. ¿Qué dolor resuelve el producto ideal para ellos?</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="entrevista-nombre">Nombre / Perfil del entrevistado</label>
+              <input class="form-input" id="entrevista-nombre" type="text" placeholder="ej. María, 34 años, gerente de ventas">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="entrevista-fecha">Fecha</label>
+              <input class="form-input" id="entrevista-fecha" type="date">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="entrevista-contexto">Contexto / Situación actual del usuario</label>
+            <span class="form-hint">¿Qué trata de lograr? ¿Qué soluciones alternativas usa hoy?</span>
+            <textarea class="form-textarea" id="entrevista-contexto" placeholder="Describe el contexto en que se encuentra este usuario..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="entrevista-frustraciones">Frustraciones principales</label>
+            <span class="form-hint">¿Cuáles son sus dolores más importantes? ¿Por qué existen?</span>
+            <textarea class="form-textarea" id="entrevista-frustraciones" placeholder="Enumera las frustraciones que mencionó..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="entrevista-insights">Insights clave / Hallazgos inesperados</label>
+            <span class="form-hint">¿Qué te sorprendió? ¿Qué supuestos iniciales resultaron incorrectos?</span>
+            <textarea class="form-textarea" id="entrevista-insights" placeholder="Anota los hallazgos más relevantes de esta entrevista..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Etiquetas</label>
+            <div class="tag-input-area" id="entrevista-tags-area">
+              <input class="tag-text-input" id="entrevista-tags-input" placeholder="Escribe y presiona Enter..." onkeydown="addTag(event,'entrevista')">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:var(--space-3); flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="saveEntrevista()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+              Guardar Entrevista
+            </button>
+            <button class="btn btn-ghost" onclick="clearEntrevistaForm()">Limpiar</button>
+          </div>
+
+          <!-- Validation -->
+          <div class="validation-box" id="validation-entrevista"></div>
+        </div>
+
+        <!-- Entries -->
+        <div class="entries-list" id="entrevistas-list">
+          <div class="empty-state" id="entrevistas-empty">
+            <div class="empty-state-icon">📋</div>
+            <p>Aún no hay entrevistas registradas. Documenta tu primera conversación.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Investigación de Escritorio -->
+      <div class="tool-panel" id="discover-investigacion">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Investigación de Escritorio y Datos</h2>
+          <p class="tool-card-subtitle">Registra hallazgos de tendencias de mercado, competencia, datos existentes y estudios relevantes.</p>
+
+          <div class="inner-tabs">
+            <button class="inner-tab active" onclick="switchInner(this,'inv','mercado')">Mercado</button>
+            <button class="inner-tab" onclick="switchInner(this,'inv','competencia')">Competencia</button>
+            <button class="inner-tab" onclick="switchInner(this,'inv','datos')">Datos Internos</button>
+          </div>
+
+          <div class="inner-panel active" id="inv-mercado">
+            <div class="form-group">
+              <label class="form-label" for="mercado-tendencia">Tendencia o hallazgo de mercado</label>
+              <input class="form-input" id="mercado-tendencia" type="text" placeholder="ej. El 70% de innovaciones fallan por resolver el problema equivocado">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="mercado-fuente">Fuente</label>
+              <input class="form-input" id="mercado-fuente" type="text" placeholder="ej. Maze Research 2024">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="mercado-implicacion">Implicación para tu proyecto</label>
+              <textarea class="form-textarea" id="mercado-implicacion" placeholder="¿Qué significa este hallazgo para tu reto de innovación?"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="saveMercado()">Guardar Hallazgo</button>
+            <div class="validation-box" id="validation-mercado"></div>
+          </div>
+
+          <div class="inner-panel" id="inv-competencia">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="comp-nombre">Competidor / Solución existente</label>
+                <input class="form-input" id="comp-nombre" type="text" placeholder="ej. Solución X de empresa Y">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="comp-tipo">Tipo</label>
+                <select class="form-select" id="comp-tipo">
+                  <option value="">Selecciona...</option>
+                  <option value="Competidor directo">Competidor directo</option>
+                  <option value="Competidor indirecto">Competidor indirecto</option>
+                  <option value="Solución alternativa">Solución alternativa del usuario</option>
+                  <option value="Referente de industria">Referente de industria</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comp-fortalezas">Fortalezas</label>
+              <textarea class="form-textarea" id="comp-fortalezas" placeholder="¿Qué hace bien?"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comp-debilidades">Debilidades / Gaps</label>
+              <textarea class="form-textarea" id="comp-debilidades" placeholder="¿Dónde falla o no satisface al usuario?"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="saveCompetencia()">Guardar Análisis</button>
+            <div class="validation-box" id="validation-competencia"></div>
+          </div>
+
+          <div class="inner-panel" id="inv-datos">
+            <div class="form-group">
+              <label class="form-label" for="datos-metrica">Métrica o dato interno</label>
+              <input class="form-input" id="datos-metrica" type="text" placeholder="ej. Tasa de abandono en onboarding: 45%">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="datos-origen">Fuente / Sistema</label>
+              <input class="form-input" id="datos-origen" type="text" placeholder="ej. Google Analytics, tickets de soporte">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="datos-insight">¿Qué nos dice este dato sobre el usuario?</label>
+              <textarea class="form-textarea" id="datos-insight" placeholder="Interpreta el dato en términos del comportamiento y necesidad del usuario..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="saveDatos()">Guardar Dato</button>
+            <div class="validation-box" id="validation-datos"></div>
+          </div>
+        </div>
+
+        <div class="entries-list" id="investigacion-list">
+          <div class="empty-state" id="investigacion-empty">
+            <div class="empty-state-icon">📊</div>
+            <p>Registra hallazgos de tu investigación de escritorio.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Pain Points -->
+      <div class="tool-panel" id="discover-painpoints">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Galería de Pain Points</h2>
+          <p class="tool-card-subtitle">Documenta y prioriza los dolores del usuario. Cada pain point debe surgir de evidencia real, no de supuestos.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pain-descripcion">Pain Point</label>
+              <textarea class="form-textarea" id="pain-descripcion" placeholder="Describe el dolor del usuario en sus propias palabras..." style="min-height:80px;"></textarea>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:var(--space-4);">
+              <div class="form-group">
+                <label class="form-label" for="pain-frecuencia">Frecuencia</label>
+                <select class="form-select" id="pain-frecuencia">
+                  <option value="">Selecciona...</option>
+                  <option value="Alta">Alta — ocurre siempre</option>
+                  <option value="Media">Media — ocurre a veces</option>
+                  <option value="Baja">Baja — caso raro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pain-impacto">Impacto</label>
+                <select class="form-select" id="pain-impacto">
+                  <option value="">Selecciona...</option>
+                  <option value="Alto">Alto — bloquea completamente</option>
+                  <option value="Medio">Medio — genera fricción</option>
+                  <option value="Bajo">Bajo — molestia menor</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pain-evidencia">Evidencia (¿quién lo mencionó?)</label>
+            <input class="form-input" id="pain-evidencia" type="text" placeholder="ej. 4 de 8 entrevistados, ticket de soporte #234...">
+          </div>
+
+          <button class="btn btn-primary" onclick="savePainPoint()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar Pain Point
+          </button>
+          <div class="validation-box" id="validation-pain"></div>
+        </div>
+
+        <div class="entries-list" id="painpoints-list">
+          <div class="empty-state" id="painpoints-empty">
+            <div class="empty-state-icon">😣</div>
+            <p>Agrega los dolores del usuario que hayas descubierto.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Preguntas Guía -->
+      <div class="tool-panel" id="discover-preguntas">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Checklist de Preguntas Guía</h2>
+          <p class="tool-card-subtitle">Antes de cerrar la fase Discover, asegúrate de haber respondido estas preguntas clave.</p>
+
+          <ul class="checklist" id="discover-checklist">
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">¿Quiénes son realmente nuestros usuarios y qué están tratando de lograr?</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">¿Cuáles son sus frustraciones actuales y por qué existen?</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">¿Qué soluciones alternativas están usando hoy?</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">¿Qué insights inesperados hemos descubierto?</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">¿Qué supuestos iniciales resultaron incorrectos?</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">¿Hemos realizado al menos 15 entrevistas con usuarios reales?</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">¿Tenemos datos cuantitativos que soporten los hallazgos cualitativos?</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">¿Observamos a usuarios en su entorno natural?</span>
+            </li>
+          </ul>
+
+          <div class="metrics-row" style="margin-top:var(--space-6);">
+            <div class="metric-card">
+              <div class="metric-value" id="metric-entrevistas">0</div>
+              <div class="metric-label">Entrevistas</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="metric-painpoints">0</div>
+              <div class="metric-label">Pain Points</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="metric-hallazgos">0</div>
+              <div class="metric-label">Hallazgos</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="metric-checklist-disc">0/8</div>
+              <div class="metric-label">Checklist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase nav -->
+      <div class="phase-nav">
+        <button class="btn btn-ghost" onclick="showOverview()">← Inicio</button>
+        <button class="btn btn-primary" onclick="completeAndNext('discover','define')">
+          Completar Discover → Ir a Define
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg>
+        </button>
+      </div>
+    </div><!-- /discover -->
+
+
+    <!-- ======================================================
+         FASE 2: DEFINE
+         ====================================================== -->
+    <div class="phase-view" data-phase="define" id="phase-define">
+
+      <div class="phase-header">
+        <span class="phase-tag"><span>🎯</span> Fase 2 — Convergente</span>
+        <h1 class="phase-title">Define · Definir</h1>
+        <p class="phase-description">Sintetiza los hallazgos de Discover en un problem statement claro, específico y accionable. <em>¿Cuál es EL problema que debemos resolver?</em></p>
+        <div class="phase-meta">
+          <span class="phase-meta-item"><strong>Duración:</strong> 1–2 semanas</span>
+          <span class="phase-meta-item"><strong>Pensamiento:</strong> Convergente</span>
+          <span class="phase-meta-item"><strong>Objetivo:</strong> Problem statement validado</span>
+        </div>
+      </div>
+
+      <div class="tool-tabs">
+        <button class="tool-tab active" onclick="switchTab(this,'define','personas')">Customer Personas</button>
+        <button class="tool-tab" onclick="switchTab(this,'define','journey')">Journey Map</button>
+        <button class="tool-tab" onclick="switchTab(this,'define','statement')">Problem Statement</button>
+        <button class="tool-tab" onclick="switchTab(this,'define','hmw')">How Might We</button>
+      </div>
+
+      <!-- PANEL: Personas -->
+      <div class="tool-panel active" id="define-personas">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Customer Personas</h2>
+          <p class="tool-card-subtitle">Crea personas basadas en investigación real, no en supuestos. Cada persona debe representar un patrón de comportamiento real.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="p-nombre">Nombre de la persona</label>
+              <input class="form-input" id="p-nombre" type="text" placeholder="ej. María, Ana, Roberto...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p-rol">Rol / Ocupación</label>
+              <input class="form-input" id="p-rol" type="text" placeholder="ej. Gerente de marketing, 32 años">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p-objetivo">Objetivo principal</label>
+            <input class="form-input" id="p-objetivo" type="text" placeholder="¿Qué quiere lograr esta persona?">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p-frustracion">Mayor frustración</label>
+            <input class="form-input" id="p-frustracion" type="text" placeholder="¿Qué le impide lograr su objetivo?">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p-motivacion">Motivación / Qué valora</label>
+            <textarea class="form-textarea" id="p-motivacion" placeholder="¿Qué la impulsa? ¿Qué es importante para ella?" style="min-height:80px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p-cita">Cita directa del usuario</label>
+            <input class="form-input" id="p-cita" type="text" placeholder="ej. 'Pierdo 2 horas al día buscando información en diferentes sistemas'">
+          </div>
+          <button class="btn btn-primary" onclick="savePersona()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Crear Persona
+          </button>
+          <div class="validation-box" id="validation-persona"></div>
+        </div>
+
+        <div class="cards-grid" id="personas-list">
+          <div class="empty-state" id="personas-empty" style="grid-column:1/-1;">
+            <div class="empty-state-icon">👥</div>
+            <p>Aún no hay personas creadas. Define tu primer perfil de usuario.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Journey Map -->
+      <div class="tool-panel" id="define-journey">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Customer Journey Map</h2>
+          <p class="tool-card-subtitle">Mapea el recorrido completo del usuario identificando momentos críticos, emociones, pain points y oportunidades.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="jm-etapa">Etapa del journey</label>
+              <input class="form-input" id="jm-etapa" type="text" placeholder="ej. Conciencia, Evaluación, Compra, Uso, Lealtad">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jm-tipo">Tipo</label>
+              <select class="form-select" id="jm-tipo">
+                <option value="neutral">Momento neutral</option>
+                <option value="pain">Pain Point 😣</option>
+                <option value="opportunity">Oportunidad ✨</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="jm-accion">¿Qué hace el usuario?</label>
+            <input class="form-input" id="jm-accion" type="text" placeholder="ej. Busca información en Google, compara opciones...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="jm-emocion">¿Qué siente?</label>
+            <input class="form-input" id="jm-emocion" type="text" placeholder="ej. Frustrado, confundido, emocionado...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="jm-pensamiento">¿Qué piensa o dice?</label>
+            <input class="form-input" id="jm-pensamiento" type="text" placeholder="ej. 'No entiendo por qué es tan complicado...'">
+          </div>
+          <button class="btn btn-primary" onclick="saveJourneyStep()">Agregar Etapa</button>
+          <div class="validation-box" id="validation-journey"></div>
+        </div>
+
+        <div style="overflow-x:auto; padding-bottom:var(--space-4);">
+          <div class="journey-map" id="journey-map-display">
+            <div class="empty-state" id="journey-empty">
+              <div class="empty-state-icon">🗺️</div>
+              <p>El mapa del journey aparecerá aquí.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="entries-list" id="journey-list"></div>
+      </div>
+
+      <!-- PANEL: Problem Statement -->
+      <div class="tool-panel" id="define-statement">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Problem Statement</h2>
+          <p class="tool-card-subtitle">Usa la estructura recomendada. Un buen problem statement es específico, accionable, medible y centrado en el usuario.</p>
+
+          <div class="info-box">
+            <span class="info-box-icon">📐</span>
+            <p><strong>Formato:</strong> [Usuario] necesita [necesidad] porque [razón]. Actualmente, [situación] lo cual resulta en [impacto]. Éxito significa [criterio medible].</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ps-usuario">Usuario específico</label>
+            <input class="form-input" id="ps-usuario" type="text" placeholder="ej. Los gerentes de proyectos en empresas medianas...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ps-necesidad">Necesidad / Objetivo</label>
+            <input class="form-input" id="ps-necesidad" type="text" placeholder="ej. ...necesitan visibilidad en tiempo real del avance de sus proyectos...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ps-razon">Razón / Contexto</label>
+            <input class="form-input" id="ps-razon" type="text" placeholder="ej. ...porque deben tomar decisiones rápidas con información fragmentada...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ps-situacion">Situación actual problemática</label>
+            <textarea class="form-textarea" id="ps-situacion" placeholder="ej. Actualmente, consolidan datos manualmente de 4 sistemas distintos, lo que toma 3 horas diarias..." style="min-height:80px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ps-impacto">Impacto negativo</label>
+            <input class="form-input" id="ps-impacto" type="text" placeholder="ej. ...lo cual resulta en decisiones tardías y proyectos que exceden su presupuesto en 30%...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ps-exito">Criterio de éxito (medible)</label>
+            <input class="form-input" id="ps-exito" type="text" placeholder="ej. Éxito significa reducir el tiempo de reporte a 15 minutos y mejorar el NPS de 34 a 60.">
+          </div>
+
+          <div style="display:flex; gap:var(--space-3); flex-wrap:wrap; margin-top:var(--space-4);">
+            <button class="btn btn-primary" onclick="previewStatement()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Ver Preview
+            </button>
+            <button class="btn btn-secondary" onclick="validateStatement()">Validar Statement</button>
+          </div>
+
+          <div class="statement-preview" id="statement-preview">
+            <div class="preview-label">Tu Problem Statement</div>
+            <p class="statement-text" id="statement-text-preview"></p>
+          </div>
+
+          <div class="validation-box" id="validation-statement"></div>
+        </div>
+      </div>
+
+      <!-- PANEL: How Might We -->
+      <div class="tool-panel" id="define-hmw">
+        <div class="tool-card">
+          <h2 class="tool-card-title">How Might We Statements</h2>
+          <p class="tool-card-subtitle">Transforma problemas en oportunidades de diseño. Cada HMW abre un espacio diferente para la fase Develop.</p>
+
+          <div class="info-box">
+            <span class="info-box-icon">✨</span>
+            <p><strong>Formato:</strong> "¿Cómo podríamos [acción] para [usuario] de manera que [beneficio/limitación]?"</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="hmw-problema">Problema que quieres transformar</label>
+            <input class="form-input" id="hmw-problema" type="text" placeholder="ej. Los usuarios abandonan el proceso de compra en el paso de pago">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hmw-statement">¿Cómo podríamos...?</label>
+            <textarea class="form-textarea" id="hmw-statement" placeholder="ej. ¿Cómo podríamos hacer que el proceso de pago sea tan simple que se complete en menos de 30 segundos?"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hmw-ambicion">Nivel de ambición</label>
+            <select class="form-select" id="hmw-ambicion">
+              <option value="">Selecciona...</option>
+              <option value="Incremental">Incremental — mejora pequeña</option>
+              <option value="Disruptivo">Disruptivo — cambio significativo</option>
+              <option value="Transformacional">Transformacional — reimaginar el sistema</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="saveHMW()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar HMW
+          </button>
+          <div class="validation-box" id="validation-hmw"></div>
+        </div>
+
+        <div class="cards-grid" id="hmw-list">
+          <div class="empty-state" id="hmw-empty" style="grid-column:1/-1;">
+            <div class="empty-state-icon">💭</div>
+            <p>Convierte tus problemas en oportunidades.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="btn btn-ghost" onclick="showPhase('discover')">← Volver a Discover</button>
+        <button class="btn btn-primary" onclick="completeAndNext('define','develop')">
+          Completar Define → Ir a Develop
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg>
+        </button>
+      </div>
+    </div><!-- /define -->
+
+
+    <!-- ======================================================
+         FASE 3: DEVELOP
+         ====================================================== -->
+    <div class="phase-view" data-phase="develop" id="phase-develop">
+
+      <div class="phase-header">
+        <span class="phase-tag"><span>💡</span> Fase 3 — Divergente</span>
+        <h1 class="phase-title">Develop · Desarrollar</h1>
+        <p class="phase-description">Genera y prototipa múltiples soluciones. <em>Exploremos todas las formas posibles de resolver este problema antes de comprometernos con una.</em></p>
+        <div class="phase-meta">
+          <span class="phase-meta-item"><strong>Duración:</strong> 3–6 semanas</span>
+          <span class="phase-meta-item"><strong>Pensamiento:</strong> Divergente</span>
+          <span class="phase-meta-item"><strong>Objetivo:</strong> 3–5 conceptos validados</span>
+        </div>
+      </div>
+
+      <div class="tool-tabs">
+        <button class="tool-tab active" onclick="switchTab(this,'develop','ideacion')">Ideación</button>
+        <button class="tool-tab" onclick="switchTab(this,'develop','conceptos')">Conceptos</button>
+        <button class="tool-tab" onclick="switchTab(this,'develop','prototipo')">Nivel de Prototipo</button>
+        <button class="tool-tab" onclick="switchTab(this,'develop','concepttest')">Concept Testing</button>
+      </div>
+
+      <!-- PANEL: Ideación -->
+      <div class="tool-panel active" id="develop-ideacion">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Generador de Ideas</h2>
+          <p class="tool-card-subtitle">Usa diferentes técnicas de ideación. Meta: 50–100 ideas antes de filtrar. Cantidad sobre calidad en esta etapa.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="idea-tecnica">Técnica utilizada</label>
+              <select class="form-select" id="idea-tecnica">
+                <option value="">Selecciona técnica...</option>
+                <option value="Crazy 8s">Crazy 8s — 8 ideas en 8 minutos</option>
+                <option value="SCAMPER">SCAMPER (Substitute/Combine/Adapt...)</option>
+                <option value="Brainwriting 6-3-5">Brainwriting 6-3-5</option>
+                <option value="Analogía">Analogía — ¿cómo lo resolvería X industria?</option>
+                <option value="Inversión">Inversión — ¿cómo empeorar el problema?</option>
+                <option value="Libre">Brainstorming libre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="idea-hmw-ref">HMW de referencia (opcional)</label>
+              <input class="form-input" id="idea-hmw-ref" type="text" placeholder="¿Con qué HMW statement trabajas?">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="idea-texto">Idea</label>
+            <span class="form-hint">Sin juzgar. Una idea por entrada. Describe la solución en 1–3 oraciones.</span>
+            <textarea class="form-textarea" id="idea-texto" placeholder="ej. Una app que usa IA para predecir cuándo el usuario necesitará ayuda antes de que la pida..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" onclick="saveIdea()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Registrar Idea
+          </button>
+          <div class="validation-box" id="validation-idea"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-4);">
+          <h3 style="font-size:var(--text-base); font-weight:600; color:var(--color-text);">Ideas registradas (<span id="ideas-count">0</span>)</h3>
+          <div style="display:flex; gap:var(--space-2);">
+            <span style="font-size:var(--text-xs); color:var(--color-text-muted); padding:var(--space-1) var(--space-3); background:var(--phase-develop-bg); color:var(--phase-develop); border-radius:var(--radius-full); font-weight:600;" id="ideas-meta">Meta: 50 ideas</span>
+          </div>
+        </div>
+        <div class="cards-grid" id="ideas-list">
+          <div class="empty-state" id="ideas-empty" style="grid-column:1/-1;">
+            <div class="empty-state-icon">🧠</div>
+            <p>Comienza con Crazy 8s: 8 ideas en 8 minutos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Conceptos -->
+      <div class="tool-panel" id="develop-conceptos">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Conceptos de Solución</h2>
+          <p class="tool-card-subtitle">Agrupa y desarrolla las mejores ideas en 3–5 conceptos de solución. Cada concepto debe ser suficientemente diferente para probar distintas hipótesis.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="conc-nombre">Nombre del concepto</label>
+            <input class="form-input" id="conc-nombre" type="text" placeholder="ej. 'El Dashboard Predictivo', 'El Asistente Conversacional'">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="conc-descripcion">Descripción del concepto</label>
+            <textarea class="form-textarea" id="conc-descripcion" placeholder="¿Cómo funciona? ¿Qué problema resuelve y cómo?" style="min-height:100px;"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="conc-hipotesis">Hipótesis principal</label>
+              <input class="form-input" id="conc-hipotesis" type="text" placeholder="Creemos que [solución] resolverá [problema] para [usuario]">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="conc-nivel">Nivel de prototipo</label>
+              <select class="form-select" id="conc-nivel">
+                <option value="">Selecciona...</option>
+                <option value="Paper Prototype">Nivel 1 — Paper Prototype</option>
+                <option value="Wireframe Clickable">Nivel 2 — Wireframe Clickable</option>
+                <option value="Prototipo Interactivo">Nivel 3 — Prototipo Interactivo</option>
+                <option value="MVP">Nivel 4 — MVP</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="conc-supuesto">Supuesto más riesgoso</label>
+            <input class="form-input" id="conc-supuesto" type="text" placeholder="¿Qué tiene que ser verdad para que este concepto funcione?">
+          </div>
+          <button class="btn btn-primary" onclick="saveConcepto()">Agregar Concepto</button>
+          <div class="validation-box" id="validation-concepto"></div>
+        </div>
+
+        <div class="cards-grid" id="conceptos-list">
+          <div class="empty-state" id="conceptos-empty" style="grid-column:1/-1;">
+            <div class="empty-state-icon">🎨</div>
+            <p>Desarrolla entre 3 y 5 conceptos distintos para probar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Prototipo -->
+      <div class="tool-panel" id="develop-prototipo">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Nivel de Prototipo y Herramientas</h2>
+          <p class="tool-card-subtitle">El Double Diamond trabaja típicamente en Niveles 1–3 durante Develop. Documenta el estado de cada prototipo.</p>
+
+          <div class="cards-grid" style="margin-bottom:var(--space-6);">
+            <div class="tool-card" style="border-color:var(--phase-discover); background:var(--phase-discover-bg); padding:var(--space-5);">
+              <div style="font-weight:700; font-size:var(--text-sm); color:var(--phase-discover); margin-bottom:var(--space-2);">Nivel 1 — Paper Prototype</div>
+              <p style="font-size:var(--text-xs); color:var(--color-text-muted); max-width:100%;">Sketches en papel. Rápido, barato, desechable. Ideal para probar flujos básicos.</p>
+            </div>
+            <div class="tool-card" style="border-color:var(--phase-define); background:var(--phase-define-bg); padding:var(--space-5);">
+              <div style="font-weight:700; font-size:var(--text-sm); color:var(--phase-define); margin-bottom:var(--space-2);">Nivel 2 — Wireframe Clickable</div>
+              <p style="font-size:var(--text-xs); color:var(--color-text-muted); max-width:100%;">Figma, Sketch, Adobe XD. Permite testear flujos básicos de interacción.</p>
+            </div>
+            <div class="tool-card" style="border-color:var(--phase-develop); background:var(--phase-develop-bg); padding:var(--space-5);">
+              <div style="font-weight:700; font-size:var(--text-sm); color:var(--phase-develop); margin-bottom:var(--space-2);">Nivel 3 — Prototipo Interactivo</div>
+              <p style="font-size:var(--text-xs); color:var(--color-text-muted); max-width:100%;">Interacciones realistas sin código de producción. Para validar UX.</p>
+            </div>
+            <div class="tool-card" style="border-color:var(--phase-deliver); background:var(--phase-deliver-bg); padding:var(--space-5);">
+              <div style="font-weight:700; font-size:var(--text-sm); color:var(--phase-deliver); margin-bottom:var(--space-2);">Nivel 4 — MVP</div>
+              <p style="font-size:var(--text-xs); color:var(--color-text-muted); max-width:100%;">Versión funcional mínima con código real. Para validación técnica.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="proto-concepto">Concepto prototipado</label>
+            <input class="form-input" id="proto-concepto" type="text" placeholder="ej. El Dashboard Predictivo">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="proto-nivel">Nivel alcanzado</label>
+              <select class="form-select" id="proto-nivel">
+                <option value="">Selecciona...</option>
+                <option value="Nivel 1">Nivel 1 — Paper</option>
+                <option value="Nivel 2">Nivel 2 — Wireframe</option>
+                <option value="Nivel 3">Nivel 3 — Interactivo</option>
+                <option value="Nivel 4">Nivel 4 — MVP</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="proto-herramienta">Herramienta usada</label>
+              <input class="form-input" id="proto-herramienta" type="text" placeholder="ej. Figma, papel, Framer...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="proto-aprendizaje">Aprendizaje clave del prototipo</label>
+            <textarea class="form-textarea" id="proto-aprendizaje" placeholder="¿Qué validaste? ¿Qué descartaste?"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="savePrototipo()">Registrar Prototipo</button>
+          <div class="validation-box" id="validation-prototipo"></div>
+        </div>
+
+        <div class="entries-list" id="prototipos-list">
+          <div class="empty-state" id="prototipos-empty">
+            <div class="empty-state-icon">🖼️</div>
+            <p>Registra los prototipos que hayas construido y probado.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Concept Testing -->
+      <div class="tool-panel" id="develop-concepttest">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Concept Testing</h2>
+          <p class="tool-card-subtitle">Registra el feedback de usuarios al presentar tus conceptos. El objetivo no es preguntar "¿te gusta?" sino entender por qué resuena o no.</p>
+
+          <div class="test-scenario">
+            <p>💡 <strong>Preguntas clave:</strong> ¿Qué problema crees que esto resuelve? · ¿Cómo te imaginas usando esto? · ¿Qué te confunde? · ¿Cuál de los 3 conceptos preferirías y por qué?</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ct-participante">Participante / Perfil</label>
+              <input class="form-input" id="ct-participante" type="text" placeholder="ej. Usuario 3 — gerente mediana empresa">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ct-concepto">Concepto evaluado</label>
+              <input class="form-input" id="ct-concepto" type="text" placeholder="ej. Concepto A — Dashboard Predictivo">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ct-gusta">¿Qué resonó positivamente?</label>
+            <textarea class="form-textarea" id="ct-gusta" placeholder="Aspectos que el usuario valoró o entendió bien..." style="min-height:80px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ct-confunde">¿Qué confundió o preocupó?</label>
+            <textarea class="form-textarea" id="ct-confunde" placeholder="Fricciones, confusiones o preocupaciones expresadas..." style="min-height:80px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ct-preferencia">Preferencia entre conceptos</label>
+            <input class="form-input" id="ct-preferencia" type="text" placeholder="Si eligió uno, ¿cuál y por qué?">
+          </div>
+          <button class="btn btn-primary" onclick="saveConceptTest()">Guardar Sesión</button>
+          <div class="validation-box" id="validation-ct"></div>
+        </div>
+
+        <div class="entries-list" id="ct-list">
+          <div class="empty-state" id="ct-empty">
+            <div class="empty-state-icon">🧪</div>
+            <p>Registra las sesiones de concept testing con usuarios.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="btn btn-ghost" onclick="showPhase('define')">← Volver a Define</button>
+        <button class="btn btn-primary" onclick="completeAndNext('develop','deliver')">
+          Completar Develop → Ir a Deliver
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg>
+        </button>
+      </div>
+    </div><!-- /develop -->
+
+
+    <!-- ======================================================
+         FASE 4: DELIVER
+         ====================================================== -->
+    <div class="phase-view" data-phase="deliver" id="phase-deliver">
+
+      <div class="phase-header">
+        <span class="phase-tag"><span>🚀</span> Fase 4 — Convergente</span>
+        <h1 class="phase-title">Deliver · Entregar</h1>
+        <p class="phase-description">Refina la solución seleccionada, valídala exhaustivamente y prepárala para implementación. <em>Asegurémonos de que esto realmente funciona antes del lanzamiento.</em></p>
+        <div class="phase-meta">
+          <span class="phase-meta-item"><strong>Duración:</strong> 4–8 semanas</span>
+          <span class="phase-meta-item"><strong>Pensamiento:</strong> Convergente</span>
+          <span class="phase-meta-item"><strong>Objetivo:</strong> Solución validada y lista para lanzar</span>
+        </div>
+      </div>
+
+      <div class="tool-tabs">
+        <button class="tool-tab active" onclick="switchTab(this,'deliver','usability')">Usability Testing</button>
+        <button class="tool-tab" onclick="switchTab(this,'deliver','metricas')">Métricas de Éxito</button>
+        <button class="tool-tab" onclick="switchTab(this,'deliver','stagegate')">Stage Gate</button>
+        <button class="tool-tab" onclick="switchTab(this,'deliver','lanzamiento')">Plan de Lanzamiento</button>
+      </div>
+
+      <!-- PANEL: Usability Testing -->
+      <div class="tool-panel active" id="deliver-usability">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Usability Testing</h2>
+          <p class="tool-card-subtitle">5–8 participantes identifican el 80% de los problemas. Observa sin interferir; usa el protocolo "Think Aloud".</p>
+
+          <div class="test-scenario">
+            <p>🎯 <strong>Protocolo:</strong> Bienvenida sin revelar hipótesis → Tarea realista → Observar sin interferir → Think aloud → Preguntas de seguimiento</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ut-participante">Participante</label>
+              <input class="form-input" id="ut-participante" type="text" placeholder="ej. Usuario 1, perfil: comprador frecuente">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ut-tarea">Tarea asignada</label>
+              <input class="form-input" id="ut-tarea" type="text" placeholder="ej. 'Imagina que necesitas comprar X producto por primera vez...'">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ut-exito">¿Completó la tarea?</label>
+              <select class="form-select" id="ut-exito">
+                <option value="">Selecciona...</option>
+                <option value="Sí">Sí — sin problemas</option>
+                <option value="Con dificultad">Con dificultad</option>
+                <option value="No">No pudo completarla</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ut-tiempo">Tiempo aproximado</label>
+              <input class="form-input" id="ut-tiempo" type="text" placeholder="ej. 2 min 30 seg">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ut-atoros">¿Dónde se atoró?</label>
+            <textarea class="form-textarea" id="ut-atoros" placeholder="Describe los momentos de fricción, errores cometidos, confusiones..." style="min-height:80px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ut-verbatim">Cita textual relevante</label>
+            <input class="form-input" id="ut-verbatim" type="text" placeholder="ej. 'No entiendo por qué me pide esto aquí...'">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ut-funcionó">¿Qué funcionó sin fricción?</label>
+            <input class="form-input" id="ut-funcionó" type="text" placeholder="Aspectos que el usuario navegó con fluidez">
+          </div>
+          <button class="btn btn-primary" onclick="saveUsabilityTest()">Guardar Sesión de Testing</button>
+          <div class="validation-box" id="validation-ut"></div>
+        </div>
+
+        <div class="entries-list" id="ut-list">
+          <div class="empty-state" id="ut-empty">
+            <div class="empty-state-icon">🔬</div>
+            <p>Registra las sesiones de usability testing.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Métricas -->
+      <div class="tool-panel" id="deliver-metricas">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Métricas de Éxito Post-Lanzamiento</h2>
+          <p class="tool-card-subtitle">Define métricas claras antes del lanzamiento. Revisa a 2 semanas, 1 mes y 3 meses.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="met-nombre">Métrica</label>
+              <input class="form-input" id="met-nombre" type="text" placeholder="ej. Tasa de retención a 30 días">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="met-tipo">Tipo</label>
+              <select class="form-select" id="met-tipo">
+                <option value="">Selecciona...</option>
+                <option value="Adopción">Adopción (usuarios, conversión, retención)</option>
+                <option value="Comportamiento">Comportamiento (engagement, completación)</option>
+                <option value="Satisfacción">Satisfacción (NPS, CSAT)</option>
+                <option value="Negocio">Negocio (revenue, costos, tiempo)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="met-baseline">Valor actual (baseline)</label>
+              <input class="form-input" id="met-baseline" type="text" placeholder="ej. 25%">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="met-objetivo">Objetivo de éxito</label>
+              <input class="form-input" id="met-objetivo" type="text" placeholder="ej. 45% en 3 meses">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="met-como">¿Cómo se medirá?</label>
+            <input class="form-input" id="met-como" type="text" placeholder="ej. Google Analytics, encuesta NPS mensual...">
+          </div>
+          <button class="btn btn-primary" onclick="saveMetrica()">Agregar Métrica</button>
+          <div class="validation-box" id="validation-met"></div>
+        </div>
+
+        <div class="entries-list" id="metricas-list">
+          <div class="empty-state" id="metricas-empty">
+            <div class="empty-state-icon">📈</div>
+            <p>Define las métricas que medirán el éxito de tu solución.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Stage Gate -->
+      <div class="tool-panel" id="deliver-stagegate">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Stage Gate — Presentación para Aprobación</h2>
+          <p class="tool-card-subtitle">Genera el resumen ejecutivo para presentar a stakeholders. Requiere datos de las fases anteriores.</p>
+
+          <div style="display:flex; gap:var(--space-3); margin-bottom:var(--space-6); flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="generateStageGate()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Generar Stage Gate
+            </button>
+            <button class="btn btn-ghost" onclick="printStageGate()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 6,2 18,2 18,9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Imprimir
+            </button>
+          </div>
+
+          <div id="stage-gate-content">
+            <div class="empty-state">
+              <div class="empty-state-icon">📑</div>
+              <p>Completa las fases anteriores y haz clic en "Generar Stage Gate" para ver el resumen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Lanzamiento -->
+      <div class="tool-panel" id="deliver-lanzamiento">
+        <div class="tool-card">
+          <h2 class="tool-card-title">Plan de Lanzamiento</h2>
+          <p class="tool-card-subtitle">Documenta los pasos de implementación, desde el handoff técnico hasta el monitoreo post-lanzamiento.</p>
+
+          <ul class="checklist" id="launch-checklist">
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">Handoff a ingeniería con especificaciones detalladas</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">Desarrollo de código de producción completado</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">QA y testing técnico aprobado</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">Materiales de marketing preparados</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">Training para equipos de soporte y ventas</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">Beta testing o soft launch con usuarios limitados</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">Lanzamiento completo ejecutado</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">Sistema de monitoreo de métricas activo</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checklist-check"></div>
+              <span class="checklist-text">Revisión post-lanzamiento a 2 semanas agendada</span>
+            </li>
+          </ul>
+
+          <div class="form-group" style="margin-top:var(--space-6);">
+            <label class="form-label" for="launch-riesgo">Riesgos identificados y plan de mitigación</label>
+            <textarea class="form-textarea" id="launch-riesgo" placeholder="ej. Riesgo: baja adopción inicial. Mitigación: campaña de onboarding personalizado..." style="min-height:100px;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="launch-fecha">Fecha objetivo de lanzamiento</label>
+            <input class="form-input" id="launch-fecha" type="date">
+          </div>
+
+          <button class="btn btn-primary" onclick="saveLaunchPlan()">Guardar Plan</button>
+          <div class="validation-box" id="validation-launch"></div>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="btn btn-ghost" onclick="showPhase('develop')">← Volver a Develop</button>
+        <button class="btn btn-primary btn-lg" onclick="completeCourse()">
+          🎉 Completar Double Diamond
+        </button>
+      </div>
+    </div><!-- /deliver -->
+
+
+    <!-- ====== COMPLETION ====== -->
+    <div class="completion-banner" id="completionBanner">
+      <div class="completion-icon">💎</div>
+      <h2 class="completion-title">¡Double Diamond Completado!</h2>
+      <p class="completion-desc">Has recorrido las 4 fases del proceso. Tu proyecto de innovación está documentado, validado y listo para el siguiente paso.</p>
+      <div style="display:flex; gap:var(--space-4); justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-lg" onclick="exportData()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar Proyecto
+        </button>
+        <button class="btn btn-secondary btn-lg" onclick="showPhase('deliver'); switchTab(document.querySelector('[onclick*=\"stagegate\"]'),'deliver','stagegate')">
+          Ver Stage Gate
+        </button>
+        <button class="btn btn-ghost btn-lg" onclick="showOverview()">
+          Inicio
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="site-footer">
+    <p>Double Diamond — British Design Council, 2005 &nbsp;·&nbsp; Basado en la <em>Guía Estratégica de Innovación</em> &nbsp;·&nbsp;
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a></p>
+  </footer>
+
+</div><!-- /app-shell -->
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// =============================================
+// DARK MODE TOGGLE
+// =============================================
+(function(){
+  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);
+  t&&t.addEventListener('click',()=>{
+    d=d==='dark'?'light':'dark';
+    r.setAttribute('data-theme',d);
+    t.setAttribute('aria-label','Switch to '+(d==='dark'?'light':'dark')+' mode');
+    t.innerHTML=d==='dark'
+      ?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      :'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+})();
+
+// =============================================
+// APP STATE
+// =============================================
+const state = {
+  currentPhase: null,
+  completedPhases: [],
+  data: {
+    discover: { entrevistas: [], investigacion: [], painpoints: [] },
+    define: { personas: [], journey: [], statement: {}, hmw: [] },
+    develop: { ideas: [], conceptos: [], prototipos: [], conceptTests: [] },
+    deliver: { usabilityTests: [], metricas: [], launchPlan: {} }
+  }
+};
+
+// =============================================
+// NAVIGATION
+// =============================================
+function showOverview() {
+  state.currentPhase = null;
+  document.getElementById('overviewView').classList.remove('hidden');
+  document.querySelectorAll('.phase-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('completionBanner').classList.remove('show');
+  updateProgress();
+}
+
+function showPhase(phase) {
+  state.currentPhase = phase;
+  document.getElementById('overviewView').classList.add('hidden');
+  document.querySelectorAll('.phase-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('completionBanner').classList.remove('show');
+
+  const view = document.getElementById('phase-' + phase);
+  if (view) view.classList.add('active');
+
+  const btn = document.querySelector('.phase-btn[data-phase="' + phase + '"]');
+  if (btn) btn.classList.add('active');
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  updateMetrics();
+}
+
+function completeAndNext(current, next) {
+  if (!state.completedPhases.includes(current)) {
+    state.completedPhases.push(current);
+  }
+
+  // Update nav button
+  const btn = document.querySelector('.phase-btn[data-phase="' + current + '"]');
+  if (btn) btn.classList.add('completed');
+
+  // Update overview card
+  const card = document.querySelector('.diamond-card[data-phase="' + current + '"]');
+  if (card) card.classList.add('phase-done');
+
+  updateProgress();
+  showPhase(next);
+  showToast('Fase ' + current + ' completada ✓', 'success');
+}
+
+function completeCourse() {
+  if (!state.completedPhases.includes('deliver')) {
+    state.completedPhases.push('deliver');
+    const btn = document.querySelector('.phase-btn[data-phase="deliver"]');
+    if (btn) btn.classList.add('completed');
+    const card = document.querySelector('.diamond-card[data-phase="deliver"]');
+    if (card) card.classList.add('phase-done');
+  }
+  updateProgress();
+  document.querySelectorAll('.phase-view').forEach(v => v.classList.remove('active'));
+  document.getElementById('overviewView').classList.add('hidden');
+  document.getElementById('completionBanner').classList.add('show');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function updateProgress() {
+  const pct = (state.completedPhases.length / 4) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+// =============================================
+// TAB SWITCHING
+// =============================================
+function switchTab(btn, phase, panel) {
+  const container = btn.closest('.phase-view') || document.body;
+  container.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  container.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(phase + '-' + panel);
+  if (target) target.classList.add('active');
+}
+
+function switchInner(btn, prefix, panel) {
+  const card = btn.closest('.tool-card');
+  card.querySelectorAll('.inner-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  card.querySelectorAll('.inner-panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(prefix + '-' + panel);
+  if (target) target.classList.add('active');
+}
+
+// =============================================
+// CHECKLIST
+// =============================================
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  updateMetrics();
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(msg, type) {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// =============================================
+// VALIDATION HELPER
+// =============================================
+function showValidation(id, type, title, items) {
+  const box = document.getElementById(id);
+  if (!box) return;
+  box.className = 'validation-box show ' + type;
+  box.innerHTML = '<div class="validation-title">' + title + '</div><ul class="validation-list">' +
+    items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+}
+
+function hideValidation(id) {
+  const box = document.getElementById(id);
+  if (box) { box.className = 'validation-box'; box.innerHTML = ''; }
+}
+
+// =============================================
+// TAGS
+// =============================================
+const tagSets = { entrevista: [] };
+
+function addTag(e, key) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const input = document.getElementById(key + '-tags-input');
+    const val = input.value.trim();
+    if (!val) return;
+    if (!tagSets[key]) tagSets[key] = [];
+    tagSets[key].push(val);
+    renderTag(key, val);
+    input.value = '';
+  }
+}
+
+function renderTag(key, val) {
+  const area = document.getElementById(key + '-tags-area');
+  const input = document.getElementById(key + '-tags-input');
+  const tag = document.createElement('span');
+  tag.className = 'tag';
+  tag.innerHTML = val + '<span class="tag-remove" onclick="removeTag(this,\'' + key + '\',\'' + val + '\')">×</span>';
+  area.insertBefore(tag, input);
+}
+
+function removeTag(el, key, val) {
+  el.parentElement.remove();
+  if (tagSets[key]) tagSets[key] = tagSets[key].filter(t => t !== val);
+}
+
+// =============================================
+// DISCOVER — ENTREVISTAS
+// =============================================
+function saveEntrevista() {
+  const nombre = document.getElementById('entrevista-nombre').value.trim();
+  const contexto = document.getElementById('entrevista-contexto').value.trim();
+  const frustraciones = document.getElementById('entrevista-frustraciones').value.trim();
+  const insights = document.getElementById('entrevista-insights').value.trim();
+  const fecha = document.getElementById('entrevista-fecha').value;
+
+  const errors = [];
+  if (!nombre) errors.push('El nombre/perfil del entrevistado es requerido.');
+  if (!contexto) errors.push('Describe el contexto del usuario.');
+  if (!frustraciones) errors.push('Documenta al menos una frustración.');
+  if (!insights) errors.push('Agrega al menos un insight o hallazgo.');
+
+  if (errors.length) {
+    showValidation('validation-entrevista', 'error', '❌ Campos incompletos', errors);
+    return;
+  }
+
+  const entry = { nombre, fecha, contexto, frustraciones, insights, tags: [...(tagSets['entrevista'] || [])] };
+  state.data.discover.entrevistas.push(entry);
+
+  renderEntrevista(entry, state.data.discover.entrevistas.length);
+  clearEntrevistaForm();
+  tagSets['entrevista'] = [];
+  document.getElementById('entrevista-tags-area').querySelectorAll('.tag').forEach(t => t.remove());
+
+  showValidation('validation-entrevista', 'success', '✓ Entrevista guardada',
+    ['Entrevista #' + state.data.discover.entrevistas.length + ' registrada correctamente.',
+     'Recuerda: necesitas al menos 15 entrevistas para cubrir el 80% de los patrones.',
+     'Revisa tus notas por insights no verbales o contradicciones.']);
+  updateMetrics();
+}
+
+function renderEntrevista(entry, idx) {
+  const list = document.getElementById('entrevistas-list');
+  document.getElementById('entrevistas-empty').style.display = 'none';
+  const el = document.createElement('div');
+  el.className = 'entry-item';
+  el.innerHTML = `
+    <div class="entry-index">${idx}</div>
+    <div class="entry-content">
+      <div class="entry-label">${entry.nombre} ${entry.fecha ? '· ' + entry.fecha : ''}</div>
+      <div class="entry-text"><strong>Contexto:</strong> ${entry.contexto}</div>
+      <div class="entry-text" style="margin-top:4px;"><strong>Frustraciones:</strong> ${entry.frustraciones}</div>
+      <div class="entry-text" style="margin-top:4px;"><strong>Insights:</strong> ${entry.insights}</div>
+      ${entry.tags.length ? '<div class="entry-tags">' + entry.tags.map(t => '<span class="entry-tag">' + t + '</span>').join('') + '</div>' : ''}
+    </div>
+    <div class="entry-actions">
+      <button class="btn btn-danger btn-sm" onclick="this.closest('.entry-item').remove(); state.data.discover.entrevistas.splice(${idx-1},1); updateMetrics();">✕</button>
+    </div>`;
+  list.appendChild(el);
+}
+
+function clearEntrevistaForm() {
+  ['entrevista-nombre','entrevista-fecha','entrevista-contexto','entrevista-frustraciones','entrevista-insights'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  hideValidation('validation-entrevista');
+}
+
+// =============================================
+// DISCOVER — INVESTIGACION
+// =============================================
+function saveMercado() {
+  const tendencia = document.getElementById('mercado-tendencia').value.trim();
+  const fuente = document.getElementById('mercado-fuente').value.trim();
+  const implicacion = document.getElementById('mercado-implicacion').value.trim();
+  if (!tendencia || !implicacion) {
+    showValidation('validation-mercado','error','Campos requeridos',['Describe la tendencia y su implicación.']); return;
+  }
+  const entry = { tipo: 'Mercado', tendencia, fuente, implicacion };
+  state.data.discover.investigacion.push(entry);
+  renderInvestigacion(entry, state.data.discover.investigacion.length);
+  document.getElementById('mercado-tendencia').value=''; document.getElementById('mercado-fuente').value=''; document.getElementById('mercado-implicacion').value='';
+  showValidation('validation-mercado','success','✓ Hallazgo guardado',['Hallazgo de mercado registrado.']); updateMetrics();
+}
+
+function saveCompetencia() {
+  const nombre = document.getElementById('comp-nombre').value.trim();
+  const tipo = document.getElementById('comp-tipo').value;
+  const fortalezas = document.getElementById('comp-fortalezas').value.trim();
+  const debilidades = document.getElementById('comp-debilidades').value.trim();
+  if (!nombre || !tipo) {
+    showValidation('validation-competencia','error','Campos requeridos',['Nombre y tipo son obligatorios.']); return;
+  }
+  const entry = { tipo: 'Competencia', nombre, tipoComp: tipo, fortalezas, debilidades };
+  state.data.discover.investigacion.push(entry);
+  renderInvestigacion(entry, state.data.discover.investigacion.length);
+  document.getElementById('comp-nombre').value=''; document.getElementById('comp-tipo').value='';
+  document.getElementById('comp-fortalezas').value=''; document.getElementById('comp-debilidades').value='';
+  showValidation('validation-competencia','success','✓ Análisis guardado',['Competidor registrado.']); updateMetrics();
+}
+
+function saveDatos() {
+  const metrica = document.getElementById('datos-metrica').value.trim();
+  const insight = document.getElementById('datos-insight').value.trim();
+  if (!metrica || !insight) {
+    showValidation('validation-datos','error','Campos requeridos',['Métrica e interpretación son obligatorias.']); return;
+  }
+  const entry = { tipo: 'Dato', metrica, origen: document.getElementById('datos-origen').value.trim(), insight };
+  state.data.discover.investigacion.push(entry);
+  renderInvestigacion(entry, state.data.discover.investigacion.length);
+  document.getElementById('datos-metrica').value=''; document.getElementById('datos-origen').value=''; document.getElementById('datos-insight').value='';
+  showValidation('validation-datos','success','✓ Dato guardado',['Dato interno registrado.']); updateMetrics();
+}
+
+function renderInvestigacion(entry, idx) {
+  const list = document.getElementById('investigacion-list');
+  document.getElementById('investigacion-empty').style.display='none';
+  const el = document.createElement('div');
+  el.className = 'entry-item';
+  let content = '';
+  if (entry.tipo === 'Mercado') content = `<strong>${entry.tendencia}</strong>${entry.fuente ? ' <span style="color:var(--color-text-faint)">— ' + entry.fuente + '</span>' : ''}<br><span style="color:var(--color-text-muted);font-size:var(--text-xs);">${entry.implicacion}</span>`;
+  if (entry.tipo === 'Competencia') content = `<strong>${entry.nombre}</strong> <span class="entry-tag">${entry.tipoComp}</span><br>${entry.fortalezas ? '<span style="color:var(--color-success);">+ ' + entry.fortalezas + '</span><br>' : ''}${entry.debilidades ? '<span style="color:var(--color-error);">− ' + entry.debilidades + '</span>' : ''}`;
+  if (entry.tipo === 'Dato') content = `<strong>${entry.metrica}</strong>${entry.origen ? ' · ' + entry.origen : ''}<br><span style="color:var(--color-text-muted);font-size:var(--text-xs);">${entry.insight}</span>`;
+  el.innerHTML = `<div class="entry-index" style="background:var(--color-orange);color:white;">${entry.tipo.charAt(0)}</div><div class="entry-content"><div class="entry-text">${content}</div></div><div class="entry-actions"><button class="btn btn-danger btn-sm" onclick="this.closest('.entry-item').remove();">✕</button></div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DISCOVER — PAIN POINTS
+// =============================================
+function savePainPoint() {
+  const desc = document.getElementById('pain-descripcion').value.trim();
+  const freq = document.getElementById('pain-frecuencia').value;
+  const imp = document.getElementById('pain-impacto').value;
+  const ev = document.getElementById('pain-evidencia').value.trim();
+  if (!desc || !freq || !imp) {
+    showValidation('validation-pain','error','Campos requeridos',['Descripción, frecuencia e impacto son obligatorios.','Todo pain point debe estar respaldado por evidencia real.']); return;
+  }
+  const warnings = [];
+  if (!ev) warnings.push('⚠️ Sin evidencia: agrega quién lo mencionó para validar que no es un supuesto.');
+  const entry = { desc, freq, imp, ev };
+  state.data.discover.painpoints.push(entry);
+  renderPainPoint(entry, state.data.discover.painpoints.length);
+  document.getElementById('pain-descripcion').value=''; document.getElementById('pain-frecuencia').value=''; document.getElementById('pain-impacto').value=''; document.getElementById('pain-evidencia').value='';
+  if (warnings.length) showValidation('validation-pain','warning','Pain Point guardado con observaciones', warnings);
+  else showValidation('validation-pain','success','✓ Pain Point registrado',['Dolor de usuario documentado con evidencia.']);
+  updateMetrics();
+}
+
+function renderPainPoint(entry, idx) {
+  const list = document.getElementById('painpoints-list');
+  document.getElementById('painpoints-empty').style.display='none';
+  const impColor = entry.imp === 'Alto' ? 'var(--color-error)' : entry.imp === 'Medio' ? 'var(--color-warning)' : 'var(--color-text-muted)';
+  const el = document.createElement('div');
+  el.className = 'entry-item';
+  el.innerHTML = `
+    <div class="entry-index" style="background:${impColor};color:white;">${idx}</div>
+    <div class="entry-content">
+      <div class="entry-text">"${entry.desc}"</div>
+      <div class="entry-tags" style="margin-top:var(--space-2);">
+        <span class="entry-tag" style="background:var(--color-warning-light);color:var(--color-warning);">Frecuencia: ${entry.freq}</span>
+        <span class="entry-tag" style="background:${entry.imp==='Alto'?'var(--color-error-light)':entry.imp==='Medio'?'var(--color-warning-light)':'var(--color-surface-offset)'};color:${impColor};">Impacto: ${entry.imp}</span>
+        ${entry.ev ? '<span class="entry-tag">📌 ' + entry.ev + '</span>' : ''}
+      </div>
+    </div>
+    <div class="entry-actions"><button class="btn btn-danger btn-sm" onclick="this.closest('.entry-item').remove(); updateMetrics();">✕</button></div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DEFINE — PERSONAS
+// =============================================
+function savePersona() {
+  const nombre = document.getElementById('p-nombre').value.trim();
+  const rol = document.getElementById('p-rol').value.trim();
+  const objetivo = document.getElementById('p-objetivo').value.trim();
+  const frustracion = document.getElementById('p-frustracion').value.trim();
+  const motivacion = document.getElementById('p-motivacion').value.trim();
+  const cita = document.getElementById('p-cita').value.trim();
+  if (!nombre || !objetivo || !frustracion) {
+    showValidation('validation-persona','error','Campos requeridos',['Nombre, objetivo principal y frustración son obligatorios.']); return;
+  }
+  const entry = { nombre, rol, objetivo, frustracion, motivacion, cita };
+  state.data.define.personas.push(entry);
+  renderPersona(entry);
+  ['p-nombre','p-rol','p-objetivo','p-frustracion','p-motivacion','p-cita'].forEach(id => document.getElementById(id).value='');
+  showValidation('validation-persona','success','✓ Persona creada',['Verifica que esta persona esté basada en patrones de investigación real, no en supuestos.','Idealmente, cada persona representa un grupo distinto de comportamientos.']);
+}
+
+function renderPersona(entry) {
+  const list = document.getElementById('personas-list');
+  document.getElementById('personas-empty').style.display='none';
+  const initials = entry.nombre.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const el = document.createElement('div');
+  el.className = 'persona-card';
+  el.innerHTML = `
+    <div class="persona-avatar">${initials}</div>
+    <div class="persona-name">${entry.nombre}</div>
+    ${entry.rol ? '<div class="persona-role">' + entry.rol + '</div>' : ''}
+    <div class="persona-field"><label>Objetivo</label><p>${entry.objetivo}</p></div>
+    <div class="persona-field"><label>Mayor Frustración</label><p style="color:var(--color-error);">${entry.frustracion}</p></div>
+    ${entry.motivacion ? '<div class="persona-field"><label>Motivación</label><p>' + entry.motivacion + '</p></div>' : ''}
+    ${entry.cita ? '<div class="persona-field" style="border-top:1px solid var(--color-divider);padding-top:var(--space-3);margin-top:var(--space-2);"><label>Cita directa</label><p style="font-style:italic;color:var(--color-text-muted);">"${entry.cita}"</p></div>' : ''}`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DEFINE — JOURNEY MAP
+// =============================================
+function saveJourneyStep() {
+  const etapa = document.getElementById('jm-etapa').value.trim();
+  const tipo = document.getElementById('jm-tipo').value;
+  const accion = document.getElementById('jm-accion').value.trim();
+  const emocion = document.getElementById('jm-emocion').value.trim();
+  const pensamiento = document.getElementById('jm-pensamiento').value.trim();
+  if (!etapa || !accion) {
+    showValidation('validation-journey','error','Campos requeridos',['Etapa y acción del usuario son obligatorios.']); return;
+  }
+  const entry = { etapa, tipo, accion, emocion, pensamiento };
+  state.data.define.journey.push(entry);
+  renderJourneyStep(entry);
+  renderJourneyListItem(entry, state.data.define.journey.length);
+  ['jm-etapa','jm-accion','jm-emocion','jm-pensamiento'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('jm-tipo').value='neutral';
+  showValidation('validation-journey','success','✓ Etapa agregada',['Recuerda identificar los momentos de mayor dolor (pain) y oportunidad.']);
+}
+
+function renderJourneyStep(entry) {
+  const map = document.getElementById('journey-map-display');
+  document.getElementById('journey-empty').style.display='none';
+  const el = document.createElement('div');
+  el.className = 'journey-step' + (entry.tipo !== 'neutral' ? ' ' + entry.tipo : '');
+  el.innerHTML = `<div class="journey-step-label">${entry.etapa}</div><div class="journey-step-text">${entry.accion}${entry.emocion ? '<br><em>' + entry.emocion + '</em>' : ''}</div>`;
+  map.appendChild(el);
+}
+
+function renderJourneyListItem(entry, idx) {
+  const list = document.getElementById('journey-list');
+  const typeColor = entry.tipo === 'pain' ? 'var(--color-error)' : entry.tipo === 'opportunity' ? 'var(--color-success)' : 'var(--color-primary)';
+  const el = document.createElement('div');
+  el.className = 'entry-item';
+  el.innerHTML = `
+    <div class="entry-index" style="background:${typeColor};color:white;">${idx}</div>
+    <div class="entry-content">
+      <div class="entry-label">${entry.etapa} · <span style="color:${typeColor};">${entry.tipo === 'pain' ? '😣 Pain Point' : entry.tipo === 'opportunity' ? '✨ Oportunidad' : 'Neutral'}</span></div>
+      <div class="entry-text">${entry.accion}</div>
+      ${entry.emocion ? '<div class="entry-text" style="color:var(--color-text-muted);">Emoción: ' + entry.emocion + '</div>' : ''}
+      ${entry.pensamiento ? '<div class="entry-text" style="font-style:italic;">"' + entry.pensamiento + '"</div>' : ''}
+    </div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DEFINE — PROBLEM STATEMENT
+// =============================================
+function previewStatement() {
+  const usuario = document.getElementById('ps-usuario').value.trim();
+  const necesidad = document.getElementById('ps-necesidad').value.trim();
+  const razon = document.getElementById('ps-razon').value.trim();
+  const situacion = document.getElementById('ps-situacion').value.trim();
+  const impacto = document.getElementById('ps-impacto').value.trim();
+  const exito = document.getElementById('ps-exito').value.trim();
+
+  if (!usuario && !necesidad) {
+    showValidation('validation-statement','warning','Completa los campos','Llena al menos el usuario y la necesidad para ver el preview.'); return;
+  }
+  const preview = document.getElementById('statement-preview');
+  const text = document.getElementById('statement-text-preview');
+  preview.classList.add('show');
+  text.innerHTML =
+    (usuario ? '<span class="highlight">' + usuario + '</span> ' : '') +
+    (necesidad ? 'necesita ' + necesidad + ' ' : '') +
+    (razon ? 'porque ' + razon + '. ' : '') +
+    (situacion ? 'Actualmente, ' + situacion + ' ' : '') +
+    (impacto ? impacto + '. ' : '') +
+    (exito ? '<span class="highlight">Éxito significa: ' + exito + '</span>' : '');
+
+  state.data.define.statement = { usuario, necesidad, razon, situacion, impacto, exito };
+}
+
+function validateStatement() {
+  const usuario = document.getElementById('ps-usuario').value.trim();
+  const necesidad = document.getElementById('ps-necesidad').value.trim();
+  const razon = document.getElementById('ps-razon').value.trim();
+  const situacion = document.getElementById('ps-situacion').value.trim();
+  const impacto = document.getElementById('ps-impacto').value.trim();
+  const exito = document.getElementById('ps-exito').value.trim();
+
+  const errors = [];
+  const warnings = [];
+  const tips = [];
+
+  if (!usuario) errors.push('Falta el usuario específico.');
+  if (!necesidad) errors.push('Falta la necesidad/objetivo del usuario.');
+  if (!razon) warnings.push('La razón/contexto le da profundidad al statement — añádela.');
+  if (!situacion) warnings.push('La situación actual hace el problema tangible — muy recomendado.');
+  if (!impacto) errors.push('El impacto negativo hace el problema urgente — es clave.');
+  if (!exito) errors.push('Sin criterio de éxito medible, no podrás saber si resolviste el problema.');
+
+  if (exito && !/\d/.test(exito)) warnings.push('El criterio de éxito idealmente incluye un número (%, tiempo, puntos).');
+  if (usuario && usuario.length > 100) tips.push('Sé más específico con el usuario — ¿hay un segmento más concreto?');
+
+  if (errors.length) { showValidation('validation-statement','error','❌ Statement incompleto',errors); return; }
+  if (warnings.length) { previewStatement(); showValidation('validation-statement','warning','⚠️ Statement funcional con mejoras sugeridas',warnings); return; }
+  previewStatement();
+  showValidation('validation-statement','success','✓ Problem Statement sólido',
+    ['Específico, accionable y centrado en el usuario.','Listo para presentar en Stage Gate.',tips.length ? tips[0] : 'Comparte con tu equipo para validar el entendimiento.']);
+}
+
+// =============================================
+// DEFINE — HMW
+// =============================================
+function saveHMW() {
+  const problema = document.getElementById('hmw-problema').value.trim();
+  const statement = document.getElementById('hmw-statement').value.trim();
+  const ambicion = document.getElementById('hmw-ambicion').value;
+  if (!statement) { showValidation('validation-hmw','error','Campo requerido',['Escribe el HMW statement.']); return; }
+  if (!statement.toLowerCase().includes('cómo') && !statement.toLowerCase().includes('como')) {
+    showValidation('validation-hmw','warning','Verifica el formato',['El HMW statement debe empezar con "¿Cómo podríamos..." — asegúrate de que abra un espacio de diseño, no prescriba una solución.']); 
+  }
+  const entry = { problema, statement, ambicion };
+  state.data.define.hmw.push(entry);
+  renderHMW(entry);
+  document.getElementById('hmw-problema').value=''; document.getElementById('hmw-statement').value=''; document.getElementById('hmw-ambicion').value='';
+  showValidation('validation-hmw','success','✓ HMW Statement creado',['Cada HMW abre un espacio de diseño diferente en la fase Develop.','Intenta crear al menos 3 HMW por problema para diversificar las soluciones.']);
+}
+
+function renderHMW(entry) {
+  const list = document.getElementById('hmw-list');
+  document.getElementById('hmw-empty').style.display='none';
+  const el = document.createElement('div');
+  el.className = 'hmw-card';
+  const ambColor = entry.ambicion === 'Transformacional' ? 'var(--color-error)' : entry.ambicion === 'Disruptivo' ? 'var(--color-warning)' : 'var(--color-success)';
+  el.innerHTML = `
+    <div class="hmw-prefix">¿Cómo Podríamos?</div>
+    ${entry.problema ? '<div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:var(--space-2);">Problema: ' + entry.problema + '</div>' : ''}
+    <div class="hmw-statement">${entry.statement}</div>
+    ${entry.ambicion ? '<div style="margin-top:var(--space-3);"><span style="font-size:var(--text-xs);font-weight:600;padding:2px var(--space-2);border-radius:var(--radius-full);background:var(--color-surface-offset);color:' + ambColor + ';">' + entry.ambicion + '</span></div>' : ''}
+    <div class="entry-actions" style="position:absolute;top:var(--space-3);right:var(--space-3);"><button class="btn btn-danger btn-sm" onclick="this.closest('.hmw-card').remove();">✕</button></div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DEVELOP — IDEAS
+// =============================================
+function saveIdea() {
+  const tecnica = document.getElementById('idea-tecnica').value;
+  const texto = document.getElementById('idea-texto').value.trim();
+  const hmwRef = document.getElementById('idea-hmw-ref').value.trim();
+  if (!texto) { showValidation('validation-idea','error','Campo requerido',['Describe la idea.']); return; }
+  if (!tecnica) { showValidation('validation-idea','warning','Técnica no seleccionada',['Selecciona la técnica para tener trazabilidad de la generación de ideas.']); }
+  const entry = { tecnica, texto, hmwRef };
+  state.data.develop.ideas.push(entry);
+  renderIdea(entry, state.data.develop.ideas.length);
+  document.getElementById('idea-texto').value=''; document.getElementById('idea-hmw-ref').value='';
+  const n = state.data.develop.ideas.length;
+  const meta = n < 10 ? '50 ideas' : n < 30 ? '¡Sigue! Meta: 50' : n < 50 ? '¡Muy bien! Meta: 50' : '🎉 Meta alcanzada';
+  document.getElementById('ideas-meta').textContent = 'Meta: ' + meta;
+  document.getElementById('ideas-count').textContent = n;
+  hideValidation('validation-idea');
+  if (n === 50) showToast('🎉 ¡50 ideas! Ahora empieza a filtrar los mejores conceptos.', 'success');
+  else showToast('Idea #' + n + ' registrada');
+}
+
+function renderIdea(entry, idx) {
+  const list = document.getElementById('ideas-list');
+  document.getElementById('ideas-empty').style.display='none';
+  const el = document.createElement('div');
+  el.className = 'idea-card';
+  el.onclick = function() { this.classList.toggle('selected'); };
+  el.innerHTML = `
+    ${entry.tecnica ? '<div class="idea-technique">' + entry.tecnica + '</div>' : ''}
+    <div class="idea-text">${entry.texto}</div>
+    ${entry.hmwRef ? '<div style="margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-text-faint);">HMW: ' + entry.hmwRef + '</div>' : ''}`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DEVELOP — CONCEPTOS
+// =============================================
+function saveConcepto() {
+  const nombre = document.getElementById('conc-nombre').value.trim();
+  const descripcion = document.getElementById('conc-descripcion').value.trim();
+  const hipotesis = document.getElementById('conc-hipotesis').value.trim();
+  const nivel = document.getElementById('conc-nivel').value;
+  const supuesto = document.getElementById('conc-supuesto').value.trim();
+  if (!nombre || !descripcion) { showValidation('validation-concepto','error','Campos requeridos',['Nombre y descripción son obligatorios.']); return; }
+  const warnings = [];
+  if (!hipotesis) warnings.push('Define la hipótesis principal — ¿qué crees que este concepto logrará?');
+  if (!supuesto) warnings.push('Identificar el supuesto más riesgoso ayuda a priorizar qué validar primero.');
+  const entry = { nombre, descripcion, hipotesis, nivel, supuesto };
+  state.data.develop.conceptos.push(entry);
+  renderConcepto(entry, state.data.develop.conceptos.length);
+  ['conc-nombre','conc-descripcion','conc-hipotesis','conc-supuesto'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('conc-nivel').value='';
+  if (warnings.length) showValidation('validation-concepto','warning','Concepto guardado — sugerencias',warnings);
+  else showValidation('validation-concepto','success','✓ Concepto agregado',['Busca desarrollar 3–5 conceptos suficientemente distintos.','Cada concepto debe probar una hipótesis diferente.']);
+}
+
+function renderConcepto(entry, idx) {
+  const list = document.getElementById('conceptos-list');
+  document.getElementById('conceptos-empty').style.display='none';
+  const el = document.createElement('div');
+  el.className = 'tool-card';
+  el.innerHTML = `
+    <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-3);">
+      <div class="entry-index" style="background:var(--phase-develop);color:white;width:32px;height:32px;">${idx}</div>
+      <div class="tool-card-title" style="margin:0;">${entry.nombre}</div>
+      ${entry.nivel ? '<span class="entry-tag" style="margin-left:auto;">' + entry.nivel + '</span>' : ''}
+    </div>
+    <p style="font-size:var(--text-sm);color:var(--color-text);margin-bottom:var(--space-3);max-width:100%;">${entry.descripcion}</p>
+    ${entry.hipotesis ? '<div style="font-size:var(--text-xs);background:var(--phase-develop-bg);color:var(--phase-develop);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);margin-bottom:var(--space-2);">💡 Hipótesis: ' + entry.hipotesis + '</div>' : ''}
+    ${entry.supuesto ? '<div style="font-size:var(--text-xs);background:var(--color-warning-light);color:var(--color-warning);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);">⚠️ Supuesto riesgoso: ' + entry.supuesto + '</div>' : ''}
+    <div style="margin-top:var(--space-3);text-align:right;"><button class="btn btn-danger btn-sm" onclick="this.closest('.tool-card').remove();">Eliminar</button></div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DEVELOP — PROTOTIPOS
+// =============================================
+function savePrototipo() {
+  const concepto = document.getElementById('proto-concepto').value.trim();
+  const nivel = document.getElementById('proto-nivel').value;
+  const herramienta = document.getElementById('proto-herramienta').value.trim();
+  const aprendizaje = document.getElementById('proto-aprendizaje').value.trim();
+  if (!concepto || !nivel) { showValidation('validation-prototipo','error','Campos requeridos',['Concepto y nivel son obligatorios.']); return; }
+  const entry = { concepto, nivel, herramienta, aprendizaje };
+  state.data.develop.prototipos.push(entry);
+  renderPrototipo(entry, state.data.develop.prototipos.length);
+  ['proto-concepto','proto-herramienta','proto-aprendizaje'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('proto-nivel').value='';
+  showValidation('validation-prototipo','success','✓ Prototipo registrado',['Recuerda: el prototipo no tiene que ser perfecto, tiene que ser lo suficientemente real para probar la hipótesis.']);
+}
+
+function renderPrototipo(entry, idx) {
+  const list = document.getElementById('prototipos-list');
+  document.getElementById('prototipos-empty').style.display='none';
+  const el = document.createElement('div');
+  el.className = 'entry-item';
+  el.innerHTML = `
+    <div class="entry-index" style="background:var(--phase-develop);color:white;">${idx}</div>
+    <div class="entry-content">
+      <div class="entry-label">${entry.concepto}</div>
+      <div class="entry-tags"><span class="entry-tag" style="background:var(--phase-develop-bg);color:var(--phase-develop);">${entry.nivel}</span>${entry.herramienta ? '<span class="entry-tag">' + entry.herramienta + '</span>' : ''}</div>
+      ${entry.aprendizaje ? '<div class="entry-text" style="margin-top:var(--space-2);">' + entry.aprendizaje + '</div>' : ''}
+    </div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DEVELOP — CONCEPT TEST
+// =============================================
+function saveConceptTest() {
+  const participante = document.getElementById('ct-participante').value.trim();
+  const concepto = document.getElementById('ct-concepto').value.trim();
+  const gusta = document.getElementById('ct-gusta').value.trim();
+  const confunde = document.getElementById('ct-confunde').value.trim();
+  if (!participante || !concepto) { showValidation('validation-ct','error','Campos requeridos',['Participante y concepto evaluado son obligatorios.']); return; }
+  const entry = { participante, concepto, gusta, confunde, preferencia: document.getElementById('ct-preferencia').value.trim() };
+  state.data.develop.conceptTests.push(entry);
+  renderConceptTest(entry, state.data.develop.conceptTests.length);
+  ['ct-participante','ct-concepto','ct-gusta','ct-confunde','ct-preferencia'].forEach(id => document.getElementById(id).value='');
+  showValidation('validation-ct','success','✓ Sesión registrada',['Busca patrones entre participantes.','5+ sesiones son suficientes para tomar decisiones informadas.']);
+}
+
+function renderConceptTest(entry, idx) {
+  const list = document.getElementById('ct-list');
+  document.getElementById('ct-empty').style.display='none';
+  const el = document.createElement('div');
+  el.className = 'entry-item';
+  el.innerHTML = `
+    <div class="entry-index">${idx}</div>
+    <div class="entry-content">
+      <div class="entry-label">${entry.participante} — ${entry.concepto}</div>
+      ${entry.gusta ? '<div class="entry-text"><span style="color:var(--color-success);">✓</span> ${entry.gusta}</div>' : ''}
+      ${entry.confunde ? '<div class="entry-text"><span style="color:var(--color-error);">✗</span> ${entry.confunde}</div>' : ''}
+      ${entry.preferencia ? '<div class="entry-text" style="font-style:italic;color:var(--color-text-muted);">Prefirió: ' + entry.preferencia + '</div>' : ''}
+    </div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DELIVER — USABILITY TEST
+// =============================================
+function saveUsabilityTest() {
+  const participante = document.getElementById('ut-participante').value.trim();
+  const tarea = document.getElementById('ut-tarea').value.trim();
+  const exito = document.getElementById('ut-exito').value;
+  const tiempo = document.getElementById('ut-tiempo').value.trim();
+  const atoros = document.getElementById('ut-atoros').value.trim();
+  const verbatim = document.getElementById('ut-verbatim').value.trim();
+  const funciono = document.getElementById('ut-funcionó').value.trim();
+  if (!participante || !tarea || !exito) { showValidation('validation-ut','error','Campos requeridos',['Participante, tarea y resultado son obligatorios.']); return; }
+  const warnings = [];
+  if (!atoros && exito !== 'Sí') warnings.push('Documenta dónde se atoró el usuario — es la información más valiosa.');
+  const entry = { participante, tarea, exito, tiempo, atoros, verbatim, funciono };
+  state.data.deliver.usabilityTests.push(entry);
+  renderUsabilityTest(entry, state.data.deliver.usabilityTests.length);
+  ['ut-participante','ut-tarea','ut-tiempo','ut-atoros','ut-verbatim','ut-funcionó'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('ut-exito').value='';
+  if (warnings.length) showValidation('validation-ut','warning','Sesión guardada',warnings);
+  else showValidation('validation-ut','success','✓ Sesión de usability testing registrada',
+    ['5–8 participantes identifican el 80% de problemas de usabilidad.','Busca patrones recurrentes entre sesiones.']);
+}
+
+function renderUsabilityTest(entry, idx) {
+  const list = document.getElementById('ut-list');
+  document.getElementById('ut-empty').style.display='none';
+  const exitoColor = entry.exito === 'Sí' ? 'var(--color-success)' : entry.exito === 'Con dificultad' ? 'var(--color-warning)' : 'var(--color-error)';
+  const el = document.createElement('div');
+  el.className = 'entry-item';
+  el.innerHTML = `
+    <div class="entry-index" style="background:${exitoColor};color:white;">${idx}</div>
+    <div class="entry-content">
+      <div class="entry-label">${entry.participante}</div>
+      <div class="entry-text"><strong>Tarea:</strong> ${entry.tarea}</div>
+      <div class="entry-tags">
+        <span class="entry-tag" style="color:${exitoColor};">${entry.exito}</span>
+        ${entry.tiempo ? '<span class="entry-tag">⏱ ' + entry.tiempo + '</span>' : ''}
+      </div>
+      ${entry.atoros ? '<div class="entry-text" style="color:var(--color-error);margin-top:var(--space-2);">⚠️ ' + entry.atoros + '</div>' : ''}
+      ${entry.verbatim ? '<div class="entry-text" style="font-style:italic;color:var(--color-text-muted);">"' + entry.verbatim + '"</div>' : ''}
+      ${entry.funciono ? '<div class="entry-text" style="color:var(--color-success);">✓ ' + entry.funciono + '</div>' : ''}
+    </div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DELIVER — METRICAS
+// =============================================
+function saveMetrica() {
+  const nombre = document.getElementById('met-nombre').value.trim();
+  const tipo = document.getElementById('met-tipo').value;
+  const baseline = document.getElementById('met-baseline').value.trim();
+  const objetivo = document.getElementById('met-objetivo').value.trim();
+  const como = document.getElementById('met-como').value.trim();
+  if (!nombre || !tipo || !objetivo) { showValidation('validation-met','error','Campos requeridos',['Nombre, tipo y objetivo de éxito son obligatorios.']); return; }
+  if (!baseline) showValidation('validation-met','warning','Baseline recomendado',['Sin baseline, no podrás medir el impacto real de la solución.']);
+  const entry = { nombre, tipo, baseline, objetivo, como };
+  state.data.deliver.metricas.push(entry);
+  renderMetrica(entry, state.data.deliver.metricas.length);
+  ['met-nombre','met-baseline','met-objetivo','met-como'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('met-tipo').value='';
+  if (baseline) showValidation('validation-met','success','✓ Métrica definida',['Revisa esta métrica a 2 semanas, 1 mes y 3 meses post-lanzamiento.']);
+}
+
+function renderMetrica(entry, idx) {
+  const list = document.getElementById('metricas-list');
+  document.getElementById('metricas-empty').style.display='none';
+  const tipoColors = { 'Adopción':'var(--color-blue)', 'Comportamiento':'var(--color-purple)', 'Satisfacción':'var(--phase-discover)', 'Negocio':'var(--color-success)' };
+  const color = tipoColors[entry.tipo] || 'var(--color-primary)';
+  const el = document.createElement('div');
+  el.className = 'entry-item';
+  el.innerHTML = `
+    <div class="entry-index" style="background:${color};color:white;">${idx}</div>
+    <div class="entry-content">
+      <div class="entry-label">${entry.nombre}</div>
+      <div class="entry-tags"><span class="entry-tag" style="color:${color};">${entry.tipo}</span>${entry.baseline ? '<span class="entry-tag">Actual: ' + entry.baseline + '</span>' : ''}<span class="entry-tag" style="background:var(--color-success-light);color:var(--color-success);">Meta: ' + entry.objetivo + '</span></div>
+      ${entry.como ? '<div class="entry-text" style="margin-top:var(--space-1);">Medición: ' + entry.como + '</div>' : ''}
+    </div>`;
+  list.appendChild(el);
+}
+
+// =============================================
+// DELIVER — STAGE GATE
+// =============================================
+function generateStageGate() {
+  const s = state.data;
+  const ps = s.define.statement;
+
+  const gateHTML = `
+    <div class="stage-gate-summary">
+      <div class="stage-gate-header">
+        <div style="font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;opacity:0.8;margin-bottom:var(--space-2);">Presentación Stage Gate — Double Diamond</div>
+        <h3>Resumen Ejecutivo del Proyecto</h3>
+        <div style="font-size:var(--text-sm);opacity:0.8;margin-top:var(--space-2);">Fecha: ${new Date().toLocaleDateString('es-MX', {year:'numeric',month:'long',day:'numeric'})}</div>
+      </div>
+      <div class="stage-gate-body">
+        <div class="gate-section">
+          <div class="gate-section-title">1. Problem Statement</div>
+          ${ps && ps.usuario ? `
+            <div class="gate-item"><span class="gate-dot"></span><p><strong>${ps.usuario}</strong> necesita ${ps.necesidad || '—'}${ps.razon ? ' porque ' + ps.razon : ''}.</p></div>
+            ${ps.situacion ? '<div class="gate-item"><span class="gate-dot"></span><p>Actualmente, ' + ps.situacion + ' ' + (ps.impacto||'') + '</p></div>' : ''}
+            ${ps.exito ? '<div class="gate-item"><span class="gate-dot"></span><p><strong>Criterio de éxito:</strong> ' + ps.exito + '</p></div>' : ''}
+          ` : '<div class="gate-item empty"><span class="gate-dot"></span><p>Problem Statement no definido — completa la fase Define.</p></div>'}
+        </div>
+
+        <div class="gate-section">
+          <div class="gate-section-title">2. Hallazgos de Investigación (Discover)</div>
+          <div class="gate-item"><span class="gate-dot"></span><p>${s.discover.entrevistas.length} entrevistas realizadas · ${s.discover.painpoints.length} pain points documentados · ${s.discover.investigacion.length} hallazgos de investigación</p></div>
+          ${s.discover.painpoints.slice(0,3).map(p => `<div class="gate-item"><span class="gate-dot"></span><p>"${p.desc}" — Impacto <strong>${p.imp}</strong></p></div>`).join('')}
+          ${s.discover.painpoints.length === 0 ? '<div class="gate-item empty"><span class="gate-dot"></span><p>Agrega pain points en la fase Discover.</p></div>' : ''}
+        </div>
+
+        <div class="gate-section">
+          <div class="gate-section-title">3. Conceptos Evaluados (Develop)</div>
+          ${s.develop.conceptos.length > 0 ?
+            s.develop.conceptos.map((c,i) => `<div class="gate-item"><span class="gate-dot"></span><p><strong>Concepto ${i+1}: ${c.nombre}</strong> — ${c.descripcion.slice(0,100)}${c.descripcion.length>100?'...':''}</p></div>`).join('') :
+            '<div class="gate-item empty"><span class="gate-dot"></span><p>Agrega conceptos en la fase Develop.</p></div>'
+          }
+          ${s.develop.conceptTests.length > 0 ? `<div class="gate-item"><span class="gate-dot"></span><p>${s.develop.conceptTests.length} sesiones de concept testing realizadas</p></div>` : ''}
+        </div>
+
+        <div class="gate-section">
+          <div class="gate-section-title">4. Validación (Deliver)</div>
+          ${s.deliver.usabilityTests.length > 0 ? `
+            <div class="gate-item"><span class="gate-dot"></span><p>${s.deliver.usabilityTests.length} sesiones de usability testing</p></div>
+            ${s.deliver.usabilityTests.filter(t=>t.exito==='Sí').length > 0 ? `<div class="gate-item"><span class="gate-dot"></span><p>${s.deliver.usabilityTests.filter(t=>t.exito==='Sí').length} tareas completadas exitosamente</p></div>` : ''}
+          ` : '<div class="gate-item empty"><span class="gate-dot"></span><p>Completa las sesiones de usability testing.</p></div>'}
+        </div>
+
+        <div class="gate-section">
+          <div class="gate-section-title">5. Métricas de Éxito</div>
+          ${s.deliver.metricas.length > 0 ?
+            s.deliver.metricas.map(m => `<div class="gate-item"><span class="gate-dot"></span><p><strong>${m.nombre}</strong> (${m.tipo}) — Meta: ${m.objetivo}${m.baseline ? ' (Actual: ' + m.baseline + ')' : ''}</p></div>`).join('') :
+            '<div class="gate-item empty"><span class="gate-dot"></span><p>Define las métricas de éxito en la fase Deliver.</p></div>'
+          }
+        </div>
+
+        <div style="margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--color-divider);">
+          <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;">
+            <div class="metric-card" style="flex:1;min-width:120px;">
+              <div class="metric-value">${s.discover.entrevistas.length}</div>
+              <div class="metric-label">Entrevistas</div>
+            </div>
+            <div class="metric-card" style="flex:1;min-width:120px;">
+              <div class="metric-value">${s.develop.ideas.length}</div>
+              <div class="metric-label">Ideas</div>
+            </div>
+            <div class="metric-card" style="flex:1;min-width:120px;">
+              <div class="metric-value">${s.develop.conceptos.length}</div>
+              <div class="metric-label">Conceptos</div>
+            </div>
+            <div class="metric-card" style="flex:1;min-width:120px;">
+              <div class="metric-value">${s.deliver.usabilityTests.length}</div>
+              <div class="metric-label">Test Users</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('stage-gate-content').innerHTML = gateHTML;
+  showToast('Stage Gate generado', 'success');
+}
+
+function printStageGate() {
+  window.print();
+}
+
+// =============================================
+// DELIVER — LAUNCH PLAN
+// =============================================
+function saveLaunchPlan() {
+  const riesgo = document.getElementById('launch-riesgo').value.trim();
+  const fecha = document.getElementById('launch-fecha').value;
+  state.data.deliver.launchPlan = { riesgo, fecha };
+  showValidation('validation-launch','success','✓ Plan de lanzamiento guardado',
+    ['Documenta al menos 3 riesgos y sus planes de mitigación.',fecha ? 'Fecha objetivo: ' + new Date(fecha).toLocaleDateString('es-MX') : 'Agrega una fecha objetivo de lanzamiento.']);
+}
+
+// =============================================
+// METRICS
+// =============================================
+function updateMetrics() {
+  const ne = document.getElementById('metric-entrevistas');
+  const np = document.getElementById('metric-painpoints');
+  const nh = document.getElementById('metric-hallazgos');
+  const nc = document.getElementById('metric-checklist-disc');
+
+  if (ne) ne.textContent = state.data.discover.entrevistas.length;
+  if (np) np.textContent = state.data.discover.painpoints.length;
+  if (nh) nh.textContent = state.data.discover.investigacion.length;
+  if (nc) {
+    const checked = document.querySelectorAll('#discover-checklist .checklist-item.checked').length;
+    nc.textContent = checked + '/8';
+  }
+
+  // ideas count
+  const ic = document.getElementById('ideas-count');
+  if (ic) ic.textContent = state.data.develop.ideas.length;
+}
+
+// =============================================
+// EXPORT
+// =============================================
+function exportData() {
+  const s = state.data;
+  const ps = s.define.statement;
+  const lines = [
+    '# PROYECTO DOUBLE DIAMOND',
+    'Fecha de exportación: ' + new Date().toLocaleDateString('es-MX', {year:'numeric',month:'long',day:'numeric'}),
+    '',
+    '## FASE 1: DISCOVER',
+    '### Entrevistas (' + s.discover.entrevistas.length + ')',
+    ...s.discover.entrevistas.map((e,i) => `${i+1}. ${e.nombre} | Insights: ${e.insights}`),
+    '',
+    '### Pain Points (' + s.discover.painpoints.length + ')',
+    ...s.discover.painpoints.map((p,i) => `${i+1}. [${p.imp}] ${p.desc}`),
+    '',
+    '### Investigación (' + s.discover.investigacion.length + ' hallazgos)',
+    '',
+    '## FASE 2: DEFINE',
+    '### Problem Statement',
+    ps && ps.usuario ? [
+      'Usuario: ' + ps.usuario,
+      'Necesidad: ' + (ps.necesidad||''),
+      'Razón: ' + (ps.razon||''),
+      'Situación: ' + (ps.situacion||''),
+      'Impacto: ' + (ps.impacto||''),
+      'Éxito: ' + (ps.exito||'')
+    ].join('\n') : '(No definido)',
+    '',
+    '### Customer Personas (' + s.define.personas.length + ')',
+    ...s.define.personas.map(p => `- ${p.nombre}: ${p.objetivo} | Frustración: ${p.frustracion}`),
+    '',
+    '### HMW Statements (' + s.define.hmw.length + ')',
+    ...s.define.hmw.map((h,i) => `${i+1}. ${h.statement}`),
+    '',
+    '## FASE 3: DEVELOP',
+    '### Ideas generadas: ' + s.develop.ideas.length,
+    '### Conceptos (' + s.develop.conceptos.length + ')',
+    ...s.develop.conceptos.map((c,i) => `${i+1}. ${c.nombre}: ${c.descripcion}`),
+    '',
+    '## FASE 4: DELIVER',
+    '### Usability Tests: ' + s.deliver.usabilityTests.length,
+    '### Métricas de Éxito (' + s.deliver.metricas.length + ')',
+    ...s.deliver.metricas.map(m => `- ${m.nombre} | Meta: ${m.objetivo}`),
+  ].join('\n');
+
+  const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'double-diamond-proyecto-' + new Date().toISOString().slice(0,10) + '.txt';
+  a.click();
+  showToast('Proyecto exportado como .txt', 'success');
+}
+</script>
+
+</body>
+</html>
